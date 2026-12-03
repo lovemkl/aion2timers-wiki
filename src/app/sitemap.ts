@@ -1,25 +1,26 @@
 import type { MetadataRoute } from "next";
 import { getAllContentPaths } from "@/lib/content";
-import { routing } from "@/i18n/routing";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aion2timers.wiki";
-
-  // Static paths that always exist
-  const staticPaths = [ "/catalog","/", "/guide", "/timers", "/tools", "/reference", "/privacy-policy", "/terms-of-service", "/copyright", "/about"];
-
-  // Dynamic paths: scan actual MDX content files
+  const staticPaths = ["/", "/guide", "/timers", "/tools", "/reference"];
   const contentPaths = await getAllContentPaths("en");
   const dynamicPaths = contentPaths.map((item) => `/${[item.contentType, ...item.slug].join("/")}`);
+  const enPaths = [...staticPaths, ...dynamicPaths];
+  const fixedDate = new Date("2026-12-03T00:00:00Z");
 
-  const paths = [...staticPaths, ...dynamicPaths];
-
-  return routing.locales.flatMap((locale) =>
-    paths.map((path) => ({
-      url: `${siteUrl}${locale === "en" ? "" : `/${locale}`}${path === "/" ? "" : path}`,
-      lastModified: new Date(),
+  return [
+    ...enPaths.map((path) => ({
+      url: `${siteUrl}${path === "/" ? "/" : path}`,
+      lastModified: fixedDate,
       changeFrequency: path === "/" ? ("daily" as const) : ("weekly" as const),
-      priority: path === "/" ? 1 : path === "/guide" ? 0.8 : 0.6,
+      priority: path === "/" ? 1 : 0.7,
     })),
-  );
+    ...["es", "pt", "de"].map((loc) => ({
+      url: `${siteUrl}/${loc}`,
+      lastModified: fixedDate,
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    })),
+  ];
 }

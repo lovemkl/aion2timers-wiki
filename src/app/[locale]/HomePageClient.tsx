@@ -69,7 +69,7 @@ export default function HomePageClient({ home, locale, articles, recentArticles 
             ))}
           </div>
           <Button asChild className="mt-5 w-full" variant="outline">
-            <Link href={localizeHref("/codes", locale)}>{home.updates.browse}</Link>
+            <Link href={localizeHref("/timers", locale)}>{home.updates.browse}</Link>
           </Button>
         </Card>
 
@@ -116,7 +116,6 @@ export default function HomePageClient({ home, locale, articles, recentArticles 
                       {article.metadata.badge && <Badge variant="secondary">{article.metadata.badge}</Badge>}
                     </div>
                     <h3 className="mt-4 text-lg font-bold text-foreground group-hover:text-[hsl(var(--nav-theme))]">{cardTitle(article.metadata.title)}</h3>
-                    <p className="mt-2 text-sm leading-6 text-muted-foreground line-clamp-3">{article.metadata.description}</p>
                   </Link>
                 );
               })}

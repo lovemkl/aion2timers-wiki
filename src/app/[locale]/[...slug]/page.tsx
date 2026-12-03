@@ -34,16 +34,18 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
     const ct = slug[0];
     const ctTitle = ct.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
     const ctMessages = (messages as unknown as Record<string, Record<string, string>>)[ct];
-    const title = ctMessages?.overviewTitle || `${ctTitle} — Aion 2 Timers`;
+    const customTitles: Record<string, string> = { timers: "Aion 2 Timers — Rift, World Boss & Reset Schedules", tools: "Aion 2 Tools — Skill Calculator & Build Planner", reference: "Aion 2 Reference — Rift Locations & Event Data", guide: "Aion 2 Guides — Timers, Builds & Event Schedules" };
+    const title = customTitles[ct] || ctMessages?.overviewTitle || `${ctTitle} — Aion 2 Timers`;
     const description = ctMessages?.overviewDescription || `Browse all ${ctTitle.toLowerCase()} and resources for Aion 2 timers and tools.`;
-    return { title, description, alternates: { canonical: `/${ct}`, languages: languageAlternates(`/${ct}`) }, openGraph: { title, description, url: `${siteUrl}/${ct}`, images: [`${siteUrl}/images/hero.webp`] } };
+    return { title, description, ...(locale !== "en" ? { robots: { index: false, follow: true } } : {}), alternates: { canonical: `/${ct}`, languages: { en: `/${ct}`, "x-default": `/${ct}` } }, openGraph: { title, description, url: `${siteUrl}/${ct}`, images: [`${siteUrl}/images/hero.webp`] } };
   }
   const [contentType, ...articleSlug] = slug;
   const item = await getContent(contentType, articleSlug, locale);
   if (!item) return { title: "Not Found" };
   const pathname = `/${contentType}/${articleSlug.join("/")}`;
   const image = item.metadata.image?.startsWith("http") ? item.metadata.image : `${siteUrl}${item.metadata.image ?? "/images/hero.webp"}`;
-  return { title: `${item.metadata.title} — Aion 2 Timers`, description: item.metadata.description, alternates: { canonical: pathname, languages: languageAlternates(pathname) }, openGraph: { type: "article", title: item.metadata.title, description: item.metadata.description, url: `${siteUrl}${pathname}`, images: [image] }, twitter: { card: "summary_large_image", images: [image] } };
+  const fullTitle = item.metadata.title.length >= 45 ? item.metadata.title : `${item.metadata.title} — Aion 2 Timers`;
+  return { title: fullTitle, ...(locale !== "en" ? { robots: { index: false, follow: true } } : {}), description: item.metadata.description, alternates: { canonical: pathname, languages: { en: pathname, "x-default": pathname } }, openGraph: { type: "article", title: item.metadata.title, description: item.metadata.description, url: `${siteUrl}${pathname}`, images: [image] }, twitter: { card: "summary_large_image", images: [image] } };
 }
 
 export default async function SlugPage({ params }: { params: Promise<{ locale: Locale; slug: string[] }> }) {

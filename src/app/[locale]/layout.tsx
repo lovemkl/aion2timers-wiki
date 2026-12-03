@@ -28,6 +28,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const image = `${siteUrl}/images/hero.webp`;
   return {
     metadataBase: new URL(siteUrl),
+    icons: { icon: "/favicon.ico", apple: "/apple-touch-icon.png" },
+    manifest: "/site.webmanifest",
     title: { default: "Aion 2 Timers Wiki", template: "%s" },
     description: "Fan hub for Aion 2 timers and tools — spacetime rift timer, world boss timer, skill calculator, build planner, rift locations and event schedules.",
     openGraph: { type: "website", locale, url: siteUrl, siteName: "Aion 2 Timers Wiki", images: [{ url: image }] },
