@@ -1,4 +1,3 @@
-import { legalMetadata } from "@/lib/legal-metadata";
 import { LegalPage } from "@/components/legal-page";
 
 export default function CopyrightPage() {
@@ -9,9 +8,4 @@ export default function CopyrightPage() {
       <p>If you own rights to content displayed here and have a concern, please contact the site operator for review.</p>
     </LegalPage>
   );
-}
-
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
-  return legalMetadata("/copyright", locale, "Copyright", "Find copyright ownership details and how to report a rights concern.");
 }

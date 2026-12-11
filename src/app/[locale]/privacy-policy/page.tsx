@@ -1,4 +1,3 @@
-import { legalMetadata } from "@/lib/legal-metadata";
 import { LegalPage } from "@/components/legal-page";
 
 export default function PrivacyPolicyPage() {
@@ -9,9 +8,4 @@ export default function PrivacyPolicyPage() {
       <p>External links may lead to official Aion 2 pages, YouTube, or community tools. Those services are governed by their own privacy policies.</p>
     </LegalPage>
   );
-}
-
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
-  return legalMetadata("/privacy-policy", locale, "Privacy Policy", "Read how this fan wiki handles visitor information and external services.");
 }
